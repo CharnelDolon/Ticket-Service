@@ -1,0 +1,25 @@
+@model List<app.Models.Ticket>
+
+<h2>Tickets</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Customer</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var ticket in Model)
+        {
+            <tr>
+                <td>@ticket.Title</td>
+                <td>@ticket.Priority</td>
+                <td>@ticket.Status</td>
+                <td>@ticket.Customer?.Name</td>
+            </tr>
+        }
+    </tbody>
+</table>
